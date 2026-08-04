@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voicee Assistant</title>
+    <meta name="description" content="A modern voice assistant built with LiveKit, Deepgram, Groq, and Silero." />
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: rgba(255, 255, 255, 0.08);
+        --panel-strong: rgba(255, 255, 255, 0.14);
+        --text: #f7fbff;
+        --muted: #a9b4c2;
+        --accent: #7c5cff;
+        --accent-2: #20d3c2;
+        --border: rgba(255, 255, 255, 0.12);
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(124, 92, 255, 0.28), transparent 28%),
+          linear-gradient(135deg, var(--bg), #0f1e34 60%, #111b2e);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      .hero {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0 36px;
+      }
+
+      .brand {
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 20px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn:hover { transform: translateY(-2px); }
+      .btn-primary {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: white;
+        box-shadow: 0 10px 30px rgba(32, 211, 194, 0.18);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      .headline {
+        font-size: clamp(2.2rem, 4vw, 3.5rem);
+        line-height: 1.1;
+        margin: 0 0 16px;
+      }
+
+      .headline span {
+        background: linear-gradient(90deg, #ffffff, #8ec5ff 45%, #76f3e6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .subtext {
+        font-size: 1.04rem;
+        line-height: 1.75;
+        color: var(--muted);
+        max-width: 620px;
+        margin-bottom: 24px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+      }
+
+      .card h3 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-size: 1.05rem;
+      }
+
+      .metrics {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .metric {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .metric:last-child { border-bottom: none; }
+
+      .metric strong { font-size: 1.05rem; }
+
+      .features {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .feature {
+        padding: 20px;
+        border-radius: 18px;
+        background: var(--panel-strong);
+        border: 1px solid var(--border);
+      }
+
+      .feature h4 { margin: 0 0 8px; }
+      .feature p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+      @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .features { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <nav class="navbar">
+        <div class="brand">Voicee Assistant</div>
+        <a class="btn btn-primary" href="#features">Explore Features</a>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="headline">A <span>professional voice AI experience</span> built for modern conversations.</h1>
+          <p class="subtext">
+            Voicee Assistant brings together LiveKit, Deepgram, Groq, and Silero to deliver a fast,
+            natural, and polished voice experience for your next AI product.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#features">View Capabilities</a>
+            <a class="btn" href="https://github.com/Zoha869/Voicee-assistant" style="color: white; border: 1px solid var(--border);">Open GitHub</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Project Highlights</h3>
+          <div class="metrics">
+            <div class="metric"><span>Real-time voice agent</span><strong>LiveKit</strong></div>
+            <div class="metric"><span>Speech understanding</span><strong>Deepgram STT</strong></div>
+            <div class="metric"><span>Smart replies</span><strong>Groq LLM</strong></div>
+            <div class="metric"><span>Voice activity detection</span><strong>Silero VAD</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="features" id="features">
+        <div class="feature">
+          <h4>Natural Conversations</h4>
+          <p>Designed for fluid, human-like voice interactions with interruption handling and smooth turn-taking.</p>
+        </div>
+        <div class="feature">
+          <h4>Modern AI Stack</h4>
+          <p>Built with a strong combination of speech, intelligence, and real-time infrastructure services.</p>
+        </div>
+        <div class="feature">
+          <h4>Production Ready Base</h4>
+          <p>Perfect as a polished starting point for assistants, support bots, demos, and voice-first apps.</p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
